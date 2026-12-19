@@ -1,0 +1,2462 @@
+for every image i willsend in this section, provide the code in react tailwind, typscript. lucide icons. each image is a section or continuation of a section in desktop or mobile size.
+
+Got it! For every image you send in this thread, I'll translate it into responsive React + TypeScript + Tailwind CSS code using Lucide icons, tailored to whether it represents a full section or a desktop/mobile continuation.
+
+Whenever you drop an image, feel free to include any quick context if helpful—such as:
+
+Whether it's desktop, mobile, or both (responsive breakpoints)
+
+A new section or a continuation of a previous section
+
+Any interactive states (tabs, modals, drawers, hover effects, forms) or design system tokens you want kept consistent across sections
+
+Send over your first image whenever you're ready!
+
+Here are the three sections built in React + TypeScript + Tailwind CSS using Lucide icons. I’ve separated each image into its own clean, reusable component (skipping the floating Webflow promo banner from the screenshots).
+
+1. Mobile Header & Hero (aivc about mobile.jpg)
+Responsive mobile-first navbar with the custom logo mark, cart badge, menu toggle, stacked pill buttons, and full-width hero image.
+
+TypeScript
+import React, { useState } from 'react';
+import { ArrowRight, Menu, ShoppingBag, Sprout, X } from 'lucide-react';
+
+interface AboutMobileHeroProps {
+  cartCount?: number;
+  imageUrl?: string;
+}
+
+export const AboutMobileHero: React.FC<AboutMobileHeroProps> = ({
+  cartCount = 0,
+  imageUrl = 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=80',
+}) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <section className="mx-auto w-full max-w-md overflow-hidden bg-white md:max-w-5xl md:rounded-2xl md:border md:border-gray-100 md:shadow-sm">
+      {/* Header */}
+      <header className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+        <a href="/" className="flex items-center gap-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 text-emerald-700">
+            <Sprout className="h-6 w-6 text-amber-500" />
+          </div>
+          <span className="text-2xl font-extrabold tracking-tight text-neutral-900">
+            FARM
+          </span>
+        </a>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            aria-label="Shopping cart"
+            className="relative flex h-12 w-12 items-center justify-center rounded-full bg-gray-100 text-neutral-900 transition hover:bg-gray-200"
+          >
+            <ShoppingBag className="h-5 w-5 fill-neutral-900" />
+            <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-xs font-semibold text-white">
+              {cartCount}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white transition hover:bg-emerald-700"
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Dropdown Nav */}
+      {menuOpen && (
+        <nav className="border-b border-gray-100 bg-gray-50 px-5 py-4">
+          <ul className="space-y-3 text-sm font-medium text-neutral-800">
+            <li><a href="#home" className="block hover:text-emerald-700">Home</a></li>
+            <li><a href="#about" className="block hover:text-emerald-700">About</a></li>
+            <li><a href="#products" className="block hover:text-emerald-700">Products</a></li>
+            <li><a href="#contact" className="block hover:text-emerald-700">Contact</a></li>
+          </ul>
+        </nav>
+      )}
+
+      {/* Hero Content */}
+      <div className="px-5 pb-10 pt-10 md:px-10">
+        <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-5xl">
+          The mission &amp; story behind Farm
+        </h1>
+
+        <p className="mt-5 text-base leading-relaxed text-neutral-600">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec urna sit
+          adipiscing leo aliquam tempor rut.
+        </p>
+
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+          <a
+            href="#story"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c5df36] px-8 py-4 text-base font-semibold text-neutral-900 transition hover:bg-[#b5cf29] sm:w-auto"
+          >
+            <span>Read More</span>
+            <ArrowRight className="h-5 w-5" />
+          </a>
+
+          <a
+            href="#contact"
+            className="inline-flex w-full items-center justify-center rounded-full border border-gray-200 bg-white px-8 py-4 text-base font-medium text-neutral-900 transition hover:border-gray-300 hover:bg-gray-50 sm:w-auto"
+          >
+            Contact Us
+          </a>
+        </div>
+      </div>
+
+      {/* Bottom Image */}
+      <div className="w-full">
+        <img
+          src={imageUrl}
+          alt="Fresh ripe and green tomatoes on the vine"
+          className="h-80 w-full object-cover sm:h-96"
+        />
+      </div>
+    </section>
+  );
+};
+2. About Us — Overlapping Collage (aivc about section.png)
+Desktop two-column layout with a three-photo layered collage on the left and the mission copy, badge checklist, and pill CTA button on the right.
+
+TypeScript
+import React from 'react';
+import { ArrowRight, BadgeCheck, Wheat } from 'lucide-react';
+
+interface AboutCollageSectionProps {
+  farmerImageUrl?: string;
+  sproutsImageUrl?: string;
+  tomatoesImageUrl?: string;
+}
+
+const FEATURES = [
+  '100% Organic Products',
+  'Cruelty Free',
+  'Support Local Community',
+];
+
+export const AboutCollageSection: React.FC<AboutCollageSectionProps> = ({
+  farmerImageUrl = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=700&q=80',
+  sproutsImageUrl = 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80',
+  tomatoesImageUrl = 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=700&q=80',
+}) => {
+  return (
+    <section className="w-full bg-white py-16 lg:py-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
+        {/* Overlapping Image Collage */}
+        <div className="relative mx-auto w-full max-w-lg pb-16 sm:pb-24">
+          {/* Top-left main photo */}
+          <div className="relative z-10 w-[62%] overflow-hidden shadow-lg">
+            <img
+              src={farmerImageUrl}
+              alt="Farmer standing in a green field"
+              className="aspect-[4/5] w-full object-cover"
+            />
+          </div>
+
+          {/* Right-middle background photo */}
+          <div className="absolute right-0 top-[14%] z-0 w-[42%] overflow-hidden shadow-md">
+            <img
+              src={sproutsImageUrl}
+              alt="Young green sprouts growing in dark soil"
+              className="aspect-[3/4] w-full object-cover"
+            />
+          </div>
+
+          {/* Bottom-center overlapping foreground photo */}
+          <div className="absolute bottom-0 left-[10%] z-20 w-[68%] overflow-hidden shadow-2xl">
+            <img
+              src={tomatoesImageUrl}
+              alt="Gloved hands holding a bowl of fresh cherry tomatoes"
+              className="aspect-[16/11] w-full object-cover"
+            />
+          </div>
+        </div>
+
+        {/* Text Content */}
+        <div className="max-w-lg">
+          <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+            <Wheat className="h-4 w-4 text-emerald-600" />
+            <span>About Us</span>
+          </div>
+
+          <h2 className="font-serif text-4xl font-bold leading-tight text-neutral-900 sm:text-5xl">
+            An organic farm with a big mission behind
+          </h2>
+
+          <p className="mt-5 text-base leading-relaxed text-neutral-600">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quam
+            pellentesque scelerisque interdum viverra justo, laoreet pellentesque.
+          </p>
+
+          <ul className="mt-7 space-y-4">
+            {FEATURES.map((item) => (
+              <li
+                key={item}
+                className="flex items-center gap-3 text-base font-medium text-neutral-700"
+              >
+                <BadgeCheck className="h-6 w-6 shrink-0 fill-emerald-600 text-white" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-9">
+            <a
+              href="#learn-more"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#c5df36] px-8 py-4 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29]"
+            >
+              <span>Learn More</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+3. About Us — Stats & Commitment (aivc about us 2.png)
+Asymmetric two-column layout with the bold heading and dark-green pill CTA on the left, paired with a three-stat row, green-bordered callout quote, and supporting paragraph on the right.
+
+TypeScript
+import React from 'react';
+
+const STATS = [
+  { value: '28+', label: 'Years Experience' },
+  { value: '2k+', label: 'Planted Plants' },
+  { value: '1.5k+', label: 'Happy Clients' },
+];
+
+export const AboutStatsSection: React.FC = () => {
+  return (
+    <section className="w-full bg-white py-16 lg:py-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-6 lg:grid-cols-12 lg:items-start lg:gap-16">
+        {/* Left Column */}
+        <div className="lg:col-span-5">
+          <h2 className="text-4xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-5xl">
+            We Are The Best Organic Farming
+          </h2>
+
+          <div className="mt-8">
+            <a
+              href="#about"
+              className="inline-flex items-center justify-center rounded-full bg-[#2e5a2d] px-8 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-[#244823]"
+            >
+              About Us
+            </a>
+          </div>
+        </div>
+
+        {/* Right Column */}
+        <div className="lg:col-span-7">
+          {/* Stats Row */}
+          <div className="grid grid-cols-3 gap-6">
+            {STATS.map((stat) => (
+              <div key={stat.label}>
+                <div className="text-3xl font-bold text-[#759e50] sm:text-4xl">
+                  {stat.value}
+                </div>
+                <p className="mt-1.5 text-sm font-medium text-neutral-700">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Highlighted Quote */}
+          <blockquote className="mt-10 border-l-4 border-[#759e50] pl-5 text-base font-semibold leading-relaxed text-neutral-900 sm:text-lg">
+            Organic farming is not just a method, it&apos;s a commitment to work in
+            harmony with nature, to nurture the soil, cultivate with care, and
+            foster a sustainable legacy for future generations.
+          </blockquote>
+
+          {/* Description */}
+          <p className="mt-6 text-base leading-relaxed text-neutral-600">
+            Organic farming is an agricultural approach that prioritizes the use of
+            natural and sustainable practices to cultivate crops and raise livestock.
+            The principles of organic farming are rooted in enhancing soil health,
+            promoting biodiversity, and minimizing the use of synthetic chemicals.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+};
+   
+aivc about mobile.jpg
++ 2
+Send over the next image whenever you're ready!
+
+Here are the React + TypeScript + Tailwind CSS components (with Lucide icons) for the four images. As before, I’ve excluded the floating Webflow promo badges.
+
+1. Fresh Market Hero (aivc hero 2.jpg)
+Full-bleed aerial crop field hero with a floating white pill navbar, shopping cart badge, left-aligned headline, and a centered circular scroll-down button overlapping the bottom edge.
+
+TypeScript
+import React, { useState } from 'react';
+import { ArrowDown, Menu, ShoppingCart, X } from 'lucide-react';
+
+interface FreshMarketHeroProps {
+  cartCount?: number;
+  backgroundUrl?: string;
+}
+
+const NAV_LINKS = ['Demos', 'About', 'Services', 'Products', 'All Pages'];
+
+export const FreshMarketHero: React.FC<FreshMarketHeroProps> = ({
+  cartCount = 3,
+  backgroundUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80',
+}) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <section className="relative min-h-[640px] w-full overflow-visible bg-neutral-900 pb-12">
+      {/* Background Image */}
+      <img
+        src={backgroundUrl}
+        alt="Aerial view of green and yellow crop fields"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-transparent" />
+
+      {/* Top Floating Pill Navbar */}
+      <div className="relative z-20 mx-auto max-w-7xl px-4 pt-5 sm:px-6">
+        <header className="flex items-center justify-between rounded-full bg-white px-6 py-3 shadow-lg">
+          <a
+            href="/"
+            className="text-xl font-bold tracking-tight text-neutral-900"
+          >
+            Fresh Market
+          </a>
+
+          {/* Desktop Nav */}
+          <nav className="hidden items-center gap-7 md:flex">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link}
+                href={`#${link.toLowerCase().replace(/\s+/g, '-')}`}
+                className="text-sm font-medium text-neutral-700 transition hover:text-[#2f5d2f]"
+              >
+                {link}
+              </a>
+            ))}
+          </nav>
+
+          {/* Actions */}
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              aria-label="Shopping cart"
+              className="relative flex h-9 w-9 items-center justify-center text-[#2f5d2f] transition hover:opacity-80"
+            >
+              <ShoppingCart className="h-5 w-5" />
+              <span className="absolute -right-1.5 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#6d8f3c] text-[11px] font-bold text-white">
+                {cartCount}
+              </span>
+            </button>
+
+            <a
+              href="#contact"
+              className="hidden rounded-full bg-[#2f5d2f] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#244824] sm:inline-flex"
+            >
+              Contact Us
+            </a>
+
+            <button
+              type="button"
+              aria-label="Toggle menu"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-800 hover:bg-gray-100 md:hidden"
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </header>
+
+        {/* Mobile Dropdown */}
+        {menuOpen && (
+          <nav className="mt-2 rounded-2xl bg-white p-5 shadow-xl md:hidden">
+            <ul className="space-y-3 text-sm font-medium text-neutral-800">
+              {NAV_LINKS.map((link) => (
+                <li key={link}>
+                  <a
+                    href={`#${link.toLowerCase().replace(/\s+/g, '-')}`}
+                    className="block py-1 hover:text-[#2f5d2f]"
+                  >
+                    {link}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-2">
+                <a
+                  href="#contact"
+                  className="inline-flex w-full justify-center rounded-full bg-[#2f5d2f] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
+                >
+                  Contact Us
+                </a>
+              </li>
+            </ul>
+          </nav>
+        )}
+      </div>
+
+      {/* Hero Copy */}
+      <div className="relative z-10 mx-auto flex min-h-[480px] max-w-7xl items-center px-6 py-16">
+        <div className="max-w-2xl text-white">
+          <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+            We&apos;re Helping You <span className="font-bold">Start New Life</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+            Agriculture is a crucial and multifaceted industry that involves the
+            cultivation of plants and the rearing of animals to provide food,
+            fibers, medicinal plants, and other products to sustain and enhance
+            human life.
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Scroll Indicator */}
+      <div className="absolute -bottom-8 left-1/2 z-20 -translate-x-1/2">
+        <a
+          href="#next-section"
+          aria-label="Scroll down"
+          className="flex h-20 w-20 items-center justify-center rounded-full bg-white/85 shadow-lg backdrop-blur-sm transition hover:scale-105"
+        >
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2f5d2f] text-white">
+            <ArrowDown className="h-5 w-5" />
+          </span>
+        </a>
+      </div>
+    </section>
+  );
+};
+2. Farm Hero — Desktop & Mobile (aivc hero section.jpg, aivc mobile hero.png)
+These two images are the desktop and mobile breakpoints of the same hero section, so here is a single responsive component that matches both layouts.
+
+TypeScript
+import React, { useState } from 'react';
+import { ArrowRight, ChevronDown, Menu, Sprout, X } from 'lucide-react';
+
+interface FarmHeroProps {
+  backgroundUrl?: string;
+}
+
+export const FarmHero: React.FC<FarmHeroProps> = ({
+  backgroundUrl = 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1800&q=80',
+}) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <section className="relative min-h-[680px] w-full overflow-hidden bg-neutral-900 text-white">
+      {/* Background Image & Dark Overlay */}
+      <img
+        src={backgroundUrl}
+        alt="Hillside vineyard and farm fields"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/70" />
+
+      {/* Header */}
+      <div className="relative z-20 mx-auto max-w-6xl px-5 sm:px-6">
+        <header className="flex items-center justify-between border-b border-white/25 py-5">
+          {/* Logo */}
+          <a href="/" className="flex items-center gap-2.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-600/20">
+              <Sprout className="h-7 w-7 text-[#c5df36]" />
+            </div>
+            <span className="text-2xl font-extrabold tracking-tight text-white">
+              FARM
+            </span>
+          </a>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden items-center gap-7 text-sm font-medium text-white/90 md:flex">
+            <a href="#home" className="text-white/60 transition hover:text-white">
+              Home
+            </a>
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 transition hover:text-white"
+            >
+              <span>Pages</span>
+              <ChevronDown className="h-4 w-4" />
+            </button>
+            <a href="#about" className="transition hover:text-white">
+              About
+            </a>
+            <a href="#blog" className="transition hover:text-white">
+              Blog
+            </a>
+            <a href="#reviews" className="transition hover:text-white">
+              Reviews
+            </a>
+            <a href="#products" className="transition hover:text-white">
+              Products
+            </a>
+          </nav>
+
+          {/* Desktop CTA */}
+          <a
+            href="#contact"
+            className="hidden items-center gap-2 rounded-full bg-[#c5df36] px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29] md:inline-flex"
+          >
+            <span>Contact Us</span>
+            <ArrowRight className="h-4 w-4" />
+          </a>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2e8f65] text-white transition hover:bg-[#257552] md:hidden"
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </header>
+
+        {/* Mobile Menu Dropdown */}
+        {menuOpen && (
+          <nav className="mt-3 rounded-2xl bg-neutral-900/95 p-5 backdrop-blur-md md:hidden">
+            <ul className="space-y-3 text-sm font-medium text-white/90">
+              <li><a href="#home" className="block hover:text-[#c5df36]">Home</a></li>
+              <li><a href="#pages" className="block hover:text-[#c5df36]">Pages</a></li>
+              <li><a href="#about" className="block hover:text-[#c5df36]">About</a></li>
+              <li><a href="#blog" className="block hover:text-[#c5df36]">Blog</a></li>
+              <li><a href="#reviews" className="block hover:text-[#c5df36]">Reviews</a></li>
+              <li><a href="#products" className="block hover:text-[#c5df36]">Products</a></li>
+            </ul>
+          </nav>
+        )}
+      </div>
+
+      {/* Centered Hero Content */}
+      <div className="relative z-10 mx-auto flex min-h-[540px] max-w-3xl flex-col items-center justify-center px-6 py-16 text-center">
+        <div className="mb-6 h-1 w-20 bg-white sm:w-16" />
+
+        <h1 className="font-serif text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
+          Organic food from the ground to your table
+        </h1>
+
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec urna sit
+          adipiscing leo aliquam tempor. Rutrum eu commodo.
+        </p>
+
+        <div className="mt-9 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
+          <a
+            href="#learn-more"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c5df36] px-8 py-4 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29] sm:w-auto"
+          >
+            <span>Learn More</span>
+            <ArrowRight className="h-4 w-4" />
+          </a>
+
+          <a
+            href="#contact"
+            className="inline-flex w-full items-center justify-center rounded-full border border-white/70 bg-transparent px-8 py-4 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
+          >
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+3. About Us — Mobile Stacked Collage (aivc mobile about.jpg)
+Mobile-first layout matching the vertical flow: eyebrow label, headline, copy, badge checklist, full-width lime CTA button, and the three-image collage below (two side-by-side images with the third overlapping below center).
+
+TypeScript
+import React from 'react';
+import { ArrowRight, BadgeCheck, Wheat } from 'lucide-react';
+
+interface AboutMobileSectionProps {
+  farmerImageUrl?: string;
+  sproutsImageUrl?: string;
+  tomatoesImageUrl?: string;
+}
+
+const FEATURES = [
+  '100% Organic Products',
+  'Cruelty Free',
+  'Support Local Community',
+];
+
+export const AboutMobileSection: React.FC<AboutMobileSectionProps> = ({
+  farmerImageUrl = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=600&q=80',
+  sproutsImageUrl = 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80',
+  tomatoesImageUrl = 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=700&q=80',
+}) => {
+  return (
+    <section className="mx-auto w-full max-w-md bg-white px-5 py-12">
+      {/* Eyebrow */}
+      <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+        <Wheat className="h-4 w-4 text-[#2e8f65]" />
+        <span>About Us</span>
+      </div>
+
+      {/* Heading */}
+      <h2 className="font-serif text-3xl font-bold leading-tight text-neutral-900">
+        An organic farm with a big mission behind
+      </h2>
+
+      {/* Copy */}
+      <p className="mt-4 text-base leading-relaxed text-neutral-600">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quam pellentesque
+        scelerisque interdum viverra justo, laoreet pellentesque.
+      </p>
+
+      {/* Checklist */}
+      <ul className="mt-6 space-y-3.5">
+        {FEATURES.map((item) => (
+          <li
+            key={item}
+            className="flex items-center gap-3 text-base font-medium text-neutral-700"
+          >
+            <BadgeCheck className="h-6 w-6 shrink-0 fill-[#2e8f65] text-white" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Full-width CTA */}
+      <div className="mt-8">
+        <a
+          href="#learn-more"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c5df36] px-8 py-4 text-base font-semibold text-neutral-900 transition hover:bg-[#b5cf29]"
+        >
+          <span>Learn More</span>
+          <ArrowRight className="h-5 w-5" />
+        </a>
+      </div>
+
+      {/* Mobile Image Collage */}
+      <div className="relative mt-10 pb-28">
+        <div className="grid grid-cols-2 gap-3.5">
+          <img
+            src={farmerImageUrl}
+            alt="Farmer standing in a green field"
+            className="aspect-[4/5] w-full object-cover shadow-md"
+          />
+          <img
+            src={sproutsImageUrl}
+            alt="Young green sprouts growing in dark soil"
+            className="aspect-[4/5] w-full object-cover shadow-md"
+          />
+        </div>
+
+        {/* Overlapping bottom photo */}
+        <div className="absolute bottom-0 left-1/2 z-10 w-[68%] -translate-x-1/2 shadow-2xl">
+          <img
+            src={tomatoesImageUrl}
+            alt="Gloved hands holding a bowl of fresh cherry tomatoes"
+            className="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+  );
+};
+   
+aivc hero 2.jpg
++ 3
+Send over the next batch whenever you're ready!
+
+Here are the React + TypeScript + Tailwind CSS components (using Lucide icons) for the five images. I’ve combined the desktop and mobile footers into one responsive component so you don’t have to maintain two separate files, while also keeping the mobile accordion behavior intact.
+
+1. CTA Banner (aivc cta.png)
+Full-width green field banner with a dark gradient overlay, left-accented headline, and dual pill buttons.
+
+TypeScript
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+
+interface FarmCtaBannerProps {
+  backgroundUrl?: string;
+}
+
+export const FarmCtaBanner: React.FC<FarmCtaBannerProps> = ({
+  backgroundUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80',
+}) => {
+  return (
+    <section className="relative w-full overflow-hidden bg-neutral-900 py-20 lg:py-24">
+      {/* Background Image & Overlay */}
+      <img
+        src={backgroundUrl}
+        alt="Lush green agricultural field under a warm sky"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/35" />
+
+      <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 lg:flex-row lg:items-center">
+        {/* Left-bordered Headline */}
+        <h2 className="max-w-xl border-l-4 border-white pl-6 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+          Cultivating healthy food for you and your family.
+        </h2>
+
+        {/* Action Buttons */}
+        <div className="flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+          <a
+            href="#learn-more"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c5df36] px-8 py-4 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29] sm:w-auto"
+          >
+            <span>Learn More</span>
+            <ArrowRight className="h-4 w-4" />
+          </a>
+
+          <a
+            href="#contact"
+            className="inline-flex w-full items-center justify-center rounded-full border border-white/80 bg-transparent px-8 py-4 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
+          >
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+2. Our History Section (aivc history.png)
+Two-column section with an overlapping vertical photo collage on the left and the history narrative with a lime-accented pill CTA on the right.
+
+TypeScript
+import React from 'react';
+import { ArrowRight, BookOpen } from 'lucide-react';
+
+interface FarmHistorySectionProps {
+  potsImageUrl?: string;
+  landscapeImageUrl?: string;
+}
+
+export const FarmHistorySection: React.FC<FarmHistorySectionProps> = ({
+  potsImageUrl = 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=80',
+  landscapeImageUrl = 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80',
+}) => {
+  return (
+    <section className="w-full bg-white py-16 lg:py-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16">
+        {/* Left Overlapping Collage */}
+        <div className="relative mx-auto flex w-full max-w-lg items-center lg:col-span-6">
+          {/* Background left photo */}
+          <div className="w-[48%] overflow-hidden shadow-lg">
+            <img
+              src={potsImageUrl}
+              alt="Small terracotta pots with fresh green seedlings"
+              className="aspect-[3/4] w-full object-cover"
+            />
+          </div>
+
+          {/* Foreground overlapping right photo */}
+          <div className="-ml-[16%] w-[68%] overflow-hidden shadow-2xl">
+            <img
+              src={landscapeImageUrl}
+              alt="Cows grazing in a sunny green hillside pasture"
+              className="aspect-[3/4] w-full object-cover"
+            />
+          </div>
+        </div>
+
+        {/* Right Text Content */}
+        <div className="lg:col-span-6 lg:pl-6">
+          <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+            <BookOpen className="h-4 w-4 text-[#2e8f65]" />
+            <span>Our History</span>
+          </div>
+
+          <h2 className="font-serif text-4xl font-bold leading-tight text-neutral-900 sm:text-5xl">
+            We started as a small home garden back in 1978
+          </h2>
+
+          <p className="mt-5 text-base leading-relaxed text-neutral-600">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Faucibus et
+            cras ut id consectetur. Risus sit sit purus leo, nisl sed est. Mauris
+            sit odio maecenas parturient. Aliquam, in morbi in consequat volutpat
+            lorem. Sed vulputate erat potenti nulla eu nisl turpis tortor. Amet,
+            neque mauris dictumst aliquet mattis nunc condimentum. Gravida.
+          </p>
+
+          <div className="mt-8">
+            <a
+              href="#history"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#c5df36] px-8 py-4 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29]"
+            >
+              <span>Learn More</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+3. How We Work Carousel (aivc how we work 2.png)
+Split white-and-forest-green layout featuring an overlapping produce image on the left and interactive step controls (01 / 03 → 03 / 03) on the right.
+
+TypeScript
+import React, { useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+
+interface StepItem {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+}
+
+const STEPS: StepItem[] = [
+  {
+    id: '01',
+    title: 'Organic Soil Preparation',
+    description:
+      'We enrich our soil naturally with compost and cover crops to build a thriving ecosystem for strong, nutrient-dense roots.',
+    imageUrl:
+      'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: '02',
+    title: 'Sustainable Harvesting',
+    description:
+      'Every crop is picked at peak ripeness by hand to preserve flavor, freshness, and soil integrity for the next growing cycle.',
+    imageUrl:
+      'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    id: '03',
+    title: 'Agricultural Technology',
+    description:
+      'Effective land preparation sets the foundation for a successful planting season, providing crops with the necessary conditions for germination, root development, and overall growth.',
+    imageUrl:
+      'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80',
+  },
+];
+
+export const HowWeWorkSection: React.FC = () => {
+  const [activeIndex, setActiveIndex] = useState(2); // Defaults to 03 / 03 as shown
+  const current = STEPS[activeIndex];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev === 0 ? STEPS.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev === STEPS.length - 1 ? 0 : prev + 1));
+  };
+
+  return (
+    <section className="relative w-full overflow-hidden bg-white">
+      {/* Bottom Dark Green Background Band */}
+      <div className="bg-[#2b5a2d] pb-16 pt-12 lg:mt-24 lg:pb-24 lg:pt-16">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-12 lg:gap-14">
+          {/* Left Overlapping Image */}
+          <div className="lg:col-span-6 lg:-mt-40">
+            <div className="overflow-hidden rounded-lg shadow-2xl">
+              <img
+                src={current.imageUrl}
+                alt={current.title}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Right Content */}
+          <div className="text-white lg:col-span-6">
+            {/* Desktop Heading positioned above the green band */}
+            <h2 className="mb-8 text-4xl font-bold tracking-tight text-white lg:mb-12 lg:-mt-32 lg:text-5xl lg:text-neutral-900">
+              How We Work
+            </h2>
+
+            {/* Step Controls */}
+            <div className="flex items-center gap-5 text-sm font-medium tracking-wider">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous step"
+                className="text-white/75 transition hover:text-white"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+
+              <span>
+                <span className="font-bold text-white">{current.id}</span>
+                <span className="mx-1 text-white/50">/</span>
+                <span className="text-white/50">
+                  {String(STEPS.length).padStart(2, '0')}
+                </span>
+              </span>
+
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next step"
+                className="text-white/75 transition hover:text-white"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+
+            <h3 className="mt-6 text-2xl font-bold text-white sm:text-3xl">
+              {current.title}
+            </h3>
+
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">
+              {current.description}
+            </p>
+
+            <div className="mt-8">
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-[#2b5a2d] transition hover:bg-gray-100"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+4. Contact Strip & Footer — Desktop & Mobile (aivc contact - footer.png, aivc footer mobile.png)
+Combines the top contact info strip (desktop), responsive collapsible link accordions (mobile) / multi-column links (desktop), newsletter signup form, and the bottom farm landscape strip.
+
+TypeScript
+import React, { useState } from 'react';
+import {
+  ArrowRight,
+  ChevronDown,
+  Facebook,
+  Instagram,
+  Mail,
+  MapPin,
+  Phone,
+  Sprout,
+  Twitter,
+} from 'lucide-react';
+
+interface FarmFooterProps {
+  bannerImageUrl?: string;
+}
+
+const PAGES_COL_1 = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Reviews', href: '#reviews' },
+  { label: 'Contact', href: '#contact' },
+];
+
+const PAGES_COL_2 = [
+  { label: 'Blog', href: '#blog' },
+  { label: 'Blog Post', href: '#blog-post', badge: 'CMS' },
+  { label: 'Products', href: '#products' },
+  { label: 'Single Product', href: '#single-product', badge: 'CMS' },
+];
+
+const UTILITY_PAGES = [
+  { label: 'Style Guide', href: '#style-guide' },
+  { label: '404 Not Found', href: '#404' },
+  { label: 'Password Protected', href: '#password' },
+  { label: 'Start Here', href: '#start' },
+  { label: 'Licences', href: '#licences' },
+  { label: 'Changelog', href: '#changelog' },
+];
+
+export const FarmFooter: React.FC<FarmFooterProps> = ({
+  bannerImageUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80',
+}) => {
+  const [email, setEmail] = useState('');
+  const [openAccordion, setOpenAccordion] = useState<'pages' | 'utility' | null>(null);
+
+  const toggleAccordion = (section: 'pages' | 'utility') => {
+    setOpenAccordion((prev) => (prev === section ? null : section));
+  };
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setEmail('');
+  };
+
+  return (
+    <footer className="w-full bg-white pt-12">
+      <div className="mx-auto max-w-6xl px-6">
+        {/* Top Contact Info Bar (Desktop & Tablet) */}
+        <div className="hidden grid-cols-1 items-center gap-8 border-b border-gray-200 pb-10 md:grid md:grid-cols-12">
+          <div className="border-r border-gray-200 pr-6 md:col-span-3">
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">
+              <MapPin className="h-4 w-4 text-[#2e8f65]" />
+              <span>Location</span>
+            </div>
+            <p className="text-sm font-semibold leading-snug text-neutral-900">
+              52 SW. Rockwell Ave.
+              <br />
+              Los Angeles, CA 90022
+            </p>
+          </div>
+
+          <div className="border-r border-gray-200 pr-6 md:col-span-3">
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">
+              <Mail className="h-4 w-4 text-[#2e8f65]" />
+              <span>Email Us</span>
+            </div>
+            <p className="text-sm font-semibold leading-snug text-neutral-900">
+              contact@farm.com
+              <br />
+              sales@farm.com
+            </p>
+          </div>
+
+          <div className="md:col-span-3">
+            <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-500">
+              <Phone className="h-4 w-4 text-[#2e8f65]" />
+              <span>Phone</span>
+            </div>
+            <p className="text-sm font-semibold leading-snug text-neutral-900">
+              (213) 215 - 6247
+              <br />
+              (213) 240 - 6914
+            </p>
+          </div>
+
+          <div className="flex justify-end md:col-span-3">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[#c5df36] px-7 py-3.5 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29]"
+            >
+              <span>Contact Us</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-12 md:gap-8">
+          {/* Brand Column */}
+          <div className="md:col-span-3">
+            <a href="/" className="flex items-center gap-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-50">
+                <Sprout className="h-7 w-7 text-amber-500" />
+              </div>
+              <span className="text-2xl font-extrabold tracking-tight text-neutral-900">
+                FARM
+              </span>
+            </a>
+
+            <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+              Copyright &copy; Farm | Designed by{' '}
+              <a href="#brix" className="text-[#2e8f65] underline">
+                BRIX Templates
+              </a>{' '}
+              - Powered by{' '}
+              <a href="#webflow" className="text-[#2e8f65] underline">
+                Webflow
+              </a>
+            </p>
+
+            {/* Social Icons */}
+            <div className="mt-6 flex items-center gap-3">
+              {[
+                { Icon: Facebook, label: 'Facebook' },
+                { Icon: Twitter, label: 'Twitter' },
+                { Icon: Instagram, label: 'Instagram' },
+              ].map(({ Icon, label }) => (
+                <a
+                  key={label}
+                  href={`#${label.toLowerCase()}`}
+                  aria-label={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#2e8f65] text-white transition hover:bg-[#247350]"
+                >
+                  <Icon className="h-4 w-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Pages Links (Accordion on mobile, columns on desktop) */}
+          <div className="border-b border-gray-200 pb-4 md:col-span-3 md:border-b-0 md:pb-0">
+            <button
+              type="button"
+              onClick={() => toggleAccordion('pages')}
+              className="flex w-full items-center justify-between text-left font-serif text-sm font-bold uppercase tracking-wider text-neutral-900 md:pointer-events-none md:border-b md:border-gray-200 md:pb-3"
+            >
+              <span>Pages</span>
+              <ChevronDown
+                className={`h-4 w-4 transition md:hidden ${
+                  openAccordion === 'pages' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            <div
+              className={`mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm text-neutral-600 md:grid ${
+                openAccordion === 'pages' ? 'grid' : 'hidden'
+              }`}
+            >
+              <ul className="space-y-3">
+                {PAGES_COL_1.map((link) => (
+                  <li key={link.label}>
+                    <a href={link.href} className="hover:text-neutral-900">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <ul className="space-y-3">
+                {PAGES_COL_2.map((link) => (
+                  <li key={link.label} className="flex items-center gap-2">
+                    <a href={link.href} className="hover:text-neutral-900">
+                      {link.label}
+                    </a>
+                    {link.badge && (
+                      <span className="rounded bg-[#2e8f65] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        {link.badge}
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Utility Pages Links */}
+          <div className="border-b border-gray-200 pb-4 md:col-span-2 md:border-b-0 md:pb-0">
+            <button
+              type="button"
+              onClick={() => toggleAccordion('utility')}
+              className="flex w-full items-center justify-between text-left font-serif text-sm font-bold uppercase tracking-wider text-neutral-900 md:pointer-events-none md:border-b md:border-gray-200 md:pb-3"
+            >
+              <span>Utility Pages</span>
+              <ChevronDown
+                className={`h-4 w-4 transition md:hidden ${
+                  openAccordion === 'utility' ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            <ul
+              className={`mt-4 space-y-3 text-sm text-neutral-600 md:block ${
+                openAccordion === 'utility' ? 'block' : 'hidden'
+              }`}
+            >
+              {UTILITY_PAGES.map((link) => (
+                <li key={link.label}>
+                  <a href={link.href} className="hover:text-neutral-900">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              <li className="pt-1">
+                <a
+                  href="#templates"
+                  className="font-medium text-[#2e8f65] underline"
+                >
+                  More Webflow Templates
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Mailing List */}
+          <div className="md:col-span-4">
+            <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-neutral-900 md:border-b md:border-gray-200 md:pb-3">
+              Join Our Mailing List
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+              Join our weekly newsletter to discover about the special process
+              behind Farm&apos;s products.
+            </p>
+
+            <form
+              onSubmit={handleSubscribe}
+              className="mt-5 flex flex-col gap-3 sm:relative sm:flex-row sm:items-center sm:rounded-full sm:bg-gray-100 sm:p-1.5"
+            >
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                aria-label="Email address"
+                required
+                className="w-full rounded-full bg-gray-100 px-5 py-3.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#2e8f65]/30 sm:bg-transparent sm:py-2.5 sm:focus:ring-0"
+              />
+              <button
+                type="submit"
+                className="w-full shrink-0 rounded-full bg-[#c5df36] px-7 py-3.5 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29] sm:w-auto sm:py-2.5"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Landscape Strip */}
+      <div className="mt-4 h-24 w-full overflow-hidden sm:h-32">
+        <img
+          src={bannerImageUrl}
+          alt="Sunny farm landscape horizon"
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
+    </footer>
+  );
+};
+   
+aivc cta.png
++ 4
+Drop your next set of images whenever you're ready!
+
+Here are the React + TypeScript + Tailwind CSS components (using Lucide icons) for these four sections. As before, I’ve skipped the floating Webflow promo badges.
+
+1. Our Products — Mobile Header, Cards & Collage (aivc our product mobile.png, aivc pour product 2 mobile.jpg)
+These two screenshots show the top and continuation of the mobile Our Products section: eyebrow badge, serif heading, description, full-width lime CTA, stacked category cards (Organic Fruits, Organic Vegetables), and the overlapping produce + crop photo pair at the bottom.
+
+TypeScript
+import React from 'react';
+import { Apple, ArrowRight, ChevronRight, Leaf, Sprout } from 'lucide-react';
+
+interface ProductCategoryCard {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  icon: React.ReactNode;
+}
+
+interface OurProductsMobileSectionProps {
+  fruitsImageUrl?: string;
+  cropsImageUrl?: string;
+}
+
+const CATEGORIES: ProductCategoryCard[] = [
+  {
+    id: 'fruits',
+    title: 'Organic Fruits',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quam pellentesque scelerisque.',
+    href: '#organic-fruits',
+    icon: <Apple className="h-5 w-5 text-[#2e8f65]" />,
+  },
+  {
+    id: 'vegetables',
+    title: 'Organic Vegetables',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quam pellentesque scelerisque.',
+    href: '#organic-vegetables',
+    icon: <Sprout className="h-5 w-5 text-[#2e8f65]" />,
+  },
+];
+
+export const OurProductsMobileSection: React.FC<
+  OurProductsMobileSectionProps
+> = ({
+  fruitsImageUrl = 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=80',
+  cropsImageUrl = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80',
+}) => {
+  return (
+    <section className="mx-auto w-full max-w-md bg-white px-5 py-12">
+      {/* Eyebrow */}
+      <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+        <Leaf className="h-4 w-4 fill-[#2e8f65] text-[#2e8f65]" />
+        <span>Our Products</span>
+      </div>
+
+      {/* Heading */}
+      <h2 className="font-serif text-3xl font-bold leading-tight text-neutral-900">
+        High Quality Organic Products
+      </h2>
+
+      {/* Description */}
+      <p className="mt-4 text-base leading-relaxed text-neutral-600">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quam pellentesque
+        scelerisque interdum viverra justo.
+      </p>
+
+      {/* Primary Pill CTA */}
+      <div className="mt-7">
+        <a
+          href="#products"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c5df36] px-8 py-4 text-base font-semibold text-neutral-900 transition hover:bg-[#b5cf29]"
+        >
+          <span>View Products</span>
+          <ArrowRight className="h-5 w-5" />
+        </a>
+      </div>
+
+      {/* Stacked Category Cards */}
+      <div className="mt-9 space-y-5">
+        {CATEGORIES.map((category) => (
+          <div
+            key={category.id}
+            className="border border-gray-200 bg-white p-6 shadow-xs"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-50">
+                {category.icon}
+              </div>
+              <h3 className="text-lg font-bold text-neutral-900">
+                {category.title}
+              </h3>
+            </div>
+
+            <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+              {category.description}
+            </p>
+
+            <a
+              href={category.href}
+              className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-neutral-900 transition hover:text-[#2e8f65]"
+            >
+              <span>Buy Now</span>
+              <ChevronRight className="h-4 w-4" />
+            </a>
+          </div>
+        ))}
+      </div>
+
+      {/* Bottom Overlapping Image Pair */}
+      <div className="relative mt-10 pb-24">
+        <div className="overflow-hidden shadow-md">
+          <img
+            src={fruitsImageUrl}
+            alt="Fresh organic produce and fruits"
+            className="h-48 w-full object-cover"
+          />
+        </div>
+
+        <div className="relative z-10 -mt-10 ml-auto w-[86%] overflow-hidden shadow-xl">
+          <img
+            src={cropsImageUrl}
+            alt="Lush green farm foliage under sunlight"
+            className="h-48 w-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+  );
+};
+2. High-Quality Products Split Band (aivc quality 2.png)
+Split layout featuring a rounded farm landscape photo overlapping from the white top band into the forest-green bottom band on the left, paired with the heading and three category items (Layers & Broilers, Fresh Milk Shop, Dairy Products) on the right.
+
+TypeScript
+import React from 'react';
+import { Egg, Milk, Beef } from 'lucide-react';
+
+interface QualityOffering {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+}
+
+interface QualitySplitSectionProps {
+  landscapeImageUrl?: string;
+}
+
+const OFFERINGS: QualityOffering[] = [
+  {
+    id: 'layers-broilers',
+    title: 'Layers & Broilers',
+    description:
+      'The management, care, and breeding considerations for each category are tailored to their specific roles in the agricultural industry.',
+    icon: <Egg className="h-9 w-9 stroke-[1.5] text-[#9ec466]" />,
+  },
+  {
+    id: 'fresh-milk',
+    title: 'Fresh Milk Shop',
+    description:
+      'In addition to regular fresh milk, our shops may offer variations such as organic milk, flavored milk, or specialty dairy products.',
+    icon: <Milk className="h-9 w-9 stroke-[1.5] text-[#9ec466]" />,
+  },
+  {
+    id: 'dairy-products',
+    title: 'Dairy Products',
+    description:
+      'Milk is the primary ingredient in most dairy products, containing essential nutrients such as calcium, vitamin D, and protein.',
+    icon: <Beef className="h-9 w-9 stroke-[1.5] text-[#9ec466]" />,
+  },
+];
+
+export const QualitySplitSection: React.FC<QualitySplitSectionProps> = ({
+  landscapeImageUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+}) => {
+  return (
+    <section className="relative w-full overflow-hidden bg-white">
+      {/* Bottom Forest Green Band */}
+      <div className="bg-[#2b5a2d] pb-16 pt-12 lg:mt-32 lg:pb-24 lg:pt-14">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-10 px-6 lg:grid-cols-12 lg:gap-14">
+          {/* Left Overlapping Photo */}
+          <div className="lg:col-span-6 lg:-mt-44">
+            <div className="overflow-hidden rounded-xl shadow-2xl">
+              <img
+                src={landscapeImageUrl}
+                alt="Rolling green hills and cultivated farmland"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Right Heading + Offerings */}
+          <div className="text-white lg:col-span-6">
+            <h2 className="mb-8 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:-mt-32 lg:mb-12 lg:text-5xl lg:text-neutral-900">
+              We&apos;re Providing High-Quality Products
+            </h2>
+
+            <div className="space-y-8">
+              {OFFERINGS.map((item) => (
+                <div key={item.id} className="flex items-start gap-5">
+                  <div className="mt-0.5 shrink-0">{item.icon}</div>
+                  <div>
+                    <h3 className="text-xl font-bold text-white">{item.title}</h3>
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+3. Best Quality Pillars — Mobile (aivc quality assurance mobile.png)
+Centered mobile quality assurance section with a badge eyebrow, serif headline, supporting copy, and circular green icon blocks (100% Organic, Cruelty Free, plus a starting third pillar).
+
+TypeScript
+import React from 'react';
+import { BadgeCheck, Leaf, Rabbit, Sprout } from 'lucide-react';
+
+interface QualityPillar {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+}
+
+const PILLARS: QualityPillar[] = [
+  {
+    id: 'organic',
+    title: '100% Organic',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Id arcu tellus proin commodo. Praesent sed sem mauris.',
+    icon: <Leaf className="h-11 w-11 fill-white text-[#2e8f65]" />,
+  },
+  {
+    id: 'cruelty-free',
+    title: 'Cruelty Free',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Id arcu tellus proin commodo. Praesent sed sem mauris.',
+    icon: <Rabbit className="h-11 w-11 fill-white text-[#2e8f65]" />,
+  },
+  {
+    id: 'sustainable',
+    title: 'Locally Sourced',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Id arcu tellus proin commodo. Praesent sed sem mauris.',
+    icon: <Sprout className="h-11 w-11 fill-white text-[#2e8f65]" />,
+  },
+];
+
+export const QualityAssuranceMobileSection: React.FC = () => {
+  return (
+    <section className="mx-auto w-full max-w-md bg-white px-6 py-14 text-center">
+      {/* Eyebrow */}
+      <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+        <BadgeCheck className="h-4 w-4 fill-[#2e8f65] text-white" />
+        <span>Best Quality</span>
+      </div>
+
+      {/* Heading */}
+      <h2 className="font-serif text-3xl font-bold leading-tight text-neutral-900">
+        Quality is more than making a good product
+      </h2>
+
+      {/* Intro Copy */}
+      <p className="mt-4 text-base leading-relaxed text-neutral-600">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eleifend turpis
+        lacus ornare quam non. Elementum tellus.
+      </p>
+
+      {/* Pillars List */}
+      <div className="mt-12 space-y-12">
+        {PILLARS.map((pillar) => (
+          <div key={pillar.id} className="flex flex-col items-center">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#2e8f65] shadow-md">
+              {pillar.icon}
+            </div>
+
+            <h3 className="mt-5 text-xl font-bold text-neutral-900">
+              {pillar.title}
+            </h3>
+
+            <p className="mt-3 max-w-xs text-base leading-relaxed text-neutral-600">
+              {pillar.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
+   
+aivc our product mobile.png
++ 3
+Drop your next set of images whenever you're ready!
+
+Here are the React + TypeScript + Tailwind CSS components (using Lucide icons) for these four sections. As before, I’ve skipped the floating Webflow promo badges and kept the components clean and reusable.
+
+1. Our Team Section (aivc team.png)
+Centered eyebrow, serif heading, three-column team portrait grid with overlapping white bio cards and social icon buttons, plus the bottom pill CTA.
+
+TypeScript
+import React from 'react';
+import {
+  ArrowRight,
+  Facebook,
+  Instagram,
+  Twitter,
+  User,
+} from 'lucide-react';
+
+interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  imageUrl: string;
+  socials?: {
+    facebook?: string;
+    twitter?: string;
+    instagram?: string;
+  };
+}
+
+const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'thomas-meyer',
+    name: 'Thomas Meyer',
+    role: 'Founder of Farm',
+    imageUrl:
+      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80',
+    socials: { facebook: '#', twitter: '#', instagram: '#' },
+  },
+  {
+    id: 'olivia-howell',
+    name: 'Olivia Howell',
+    role: 'Founder of Farm',
+    imageUrl:
+      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
+    socials: { facebook: '#', twitter: '#', instagram: '#' },
+  },
+  {
+    id: 'jonathan-scott',
+    name: 'Jonathan Scott',
+    role: 'Founder of Farm',
+    imageUrl:
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80',
+    socials: { facebook: '#', twitter: '#', instagram: '#' },
+  },
+];
+
+export const FarmTeamSection: React.FC = () => {
+  return (
+    <section className="w-full bg-white py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        {/* Header */}
+        <div className="mx-auto max-w-2xl text-center">
+          <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+            <User className="h-4 w-4 fill-[#2e8f65] text-[#2e8f65]" />
+            <span>Our Team</span>
+          </div>
+
+          <h2 className="font-serif text-4xl font-bold leading-tight text-neutral-900 sm:text-5xl">
+            Behind every great product, there is a great team
+          </h2>
+
+          <p className="mt-4 text-base leading-relaxed text-neutral-600">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eleifend
+            turpis lacus ornare quam non. Elementum tellus.
+          </p>
+        </div>
+
+        {/* Team Grid */}
+        <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {TEAM_MEMBERS.map((member) => (
+            <article key={member.id} className="group relative overflow-hidden">
+              <img
+                src={member.imageUrl}
+                alt={member.name}
+                className="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+
+              {/* Overlapping White Card */}
+              <div className="relative z-10 mx-5 -mt-28 bg-white px-6 py-6 text-center shadow-lg">
+                <h3 className="text-lg font-bold text-neutral-900">
+                  {member.name}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-[#2e8f65]">
+                  {member.role}
+                </p>
+
+                <div className="mt-4 flex items-center justify-center gap-2.5">
+                  <a
+                    href={member.socials?.facebook ?? '#'}
+                    aria-label={`${member.name} on Facebook`}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2e8f65] text-white transition hover:bg-[#247350]"
+                  >
+                    <Facebook className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={member.socials?.twitter ?? '#'}
+                    aria-label={`${member.name} on Twitter`}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2e8f65] text-white transition hover:bg-[#247350]"
+                  >
+                    <Twitter className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={member.socials?.instagram ?? '#'}
+                    aria-label={`${member.name} on Instagram`}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2e8f65] text-white transition hover:bg-[#247350]"
+                  >
+                    <Instagram className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-12 text-center">
+          <a
+            href="#careers"
+            className="inline-flex items-center gap-2.5 rounded-full bg-[#c5df36] px-8 py-4 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29]"
+          >
+            <span>Join The Team</span>
+            <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+2. Our Quality — Overlapping Collage (aivc uality assurance 2.png)
+Two-column section with the eyebrow, serif headline, copy, and lime CTA button on the left, paired with a three-photo layered collage on the right.
+
+TypeScript
+import React from 'react';
+import { ArrowRight, BadgeCheck } from 'lucide-react';
+
+interface QualityCollageSectionProps {
+  farmerImageUrl?: string;
+  rowsImageUrl?: string;
+  sproutImageUrl?: string;
+}
+
+export const QualityCollageSection: React.FC<QualityCollageSectionProps> = ({
+  farmerImageUrl = 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=700&q=80',
+  rowsImageUrl = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80',
+  sproutImageUrl = 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=700&q=80',
+}) => {
+  return (
+    <section className="w-full bg-white py-16 lg:py-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12 lg:gap-16">
+        {/* Left Content */}
+        <div className="lg:col-span-5">
+          <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+            <BadgeCheck className="h-4 w-4 fill-[#2e8f65] text-white" />
+            <span>Our Quality</span>
+          </div>
+
+          <h2 className="font-serif text-4xl font-bold leading-tight text-neutral-900 sm:text-5xl">
+            We are committed to only deliver the highest-quality products
+          </h2>
+
+          <p className="mt-5 text-base leading-relaxed text-neutral-600">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Euismod urna
+            aliquet vitae at lectus quis. Malesuada porttitor ipsum sit non non
+            commodo. Laoreet sollicitudin mauris sollicitudin eu suspendisse
+            iaculis massa et. Commodo vitae nec integer elit, tempor semper.
+            Pretium id amet eget volutpat quis et bibendum. Quisque leo sit mi.
+          </p>
+
+          <div className="mt-8">
+            <a
+              href="#reviews"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#c5df36] px-8 py-4 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29]"
+            >
+              <span>Read Reviews</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Right Overlapping Collage */}
+        <div className="relative mx-auto w-full max-w-xl pb-16 sm:pb-24 lg:col-span-7">
+          {/* Top-left photo */}
+          <div className="relative z-10 w-[56%] overflow-hidden shadow-lg">
+            <img
+              src={farmerImageUrl}
+              alt="Farmer inspecting green crops in the field"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+
+          {/* Right-side rows photo */}
+          <div className="absolute right-0 top-[14%] z-10 w-[62%] overflow-hidden shadow-xl">
+            <img
+              src={rowsImageUrl}
+              alt="Neat rows of young green crops in rich dark soil"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+
+          {/* Bottom-left foreground sprout photo */}
+          <div className="relative z-20 -mt-12 ml-[8%] w-[64%] overflow-hidden shadow-2xl">
+            <img
+              src={sproutImageUrl}
+              alt="Fresh green plant sprouts close up"
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+3. Best Quality Pillars — Desktop (aivc uality assurance.png)
+Centered header with a four-column feature grid (100% Organic, Cruelty Free, Locally Grown, No Chemicals or Pesticides) and a centered View Our Products arrow link below.
+
+TypeScript
+import React from 'react';
+import {
+  ArrowRight,
+  BadgeCheck,
+  Leaf,
+  Rabbit,
+  ShieldOff,
+  Sprout,
+} from 'lucide-react';
+
+interface QualityPillar {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+}
+
+const PILLARS: QualityPillar[] = [
+  {
+    id: 'organic',
+    title: '100% Organic',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Id arcu tellus proin commodo. Praesent sed sem mauris.',
+    icon: <Leaf className="h-9 w-9 text-white" />,
+  },
+  {
+    id: 'cruelty-free',
+    title: 'Cruelty Free',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Id arcu tellus proin commodo. Praesent sed sem mauris.',
+    icon: <Rabbit className="h-9 w-9 text-white" />,
+  },
+  {
+    id: 'locally-grown',
+    title: 'Locally Grown',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Id arcu tellus proin commodo. Praesent sed sem mauris.',
+    icon: <Sprout className="h-9 w-9 text-white" />,
+  },
+  {
+    id: 'no-chemicals',
+    title: 'No Chemicals or Pesticides',
+    description:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Id arcu tellus proin commodo. Praesent sed sem mauris.',
+    icon: <ShieldOff className="h-9 w-9 text-white" />,
+  },
+];
+
+export const QualityAssuranceDesktopSection: React.FC = () => {
+  return (
+    <section className="w-full bg-white py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6 text-center">
+        {/* Eyebrow */}
+        <div className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+          <BadgeCheck className="h-4 w-4 fill-[#2e8f65] text-white" />
+          <span>Best Quality</span>
+        </div>
+
+        {/* Heading */}
+        <h2 className="mx-auto max-w-2xl font-serif text-4xl font-bold leading-tight text-neutral-900 sm:text-5xl">
+          Quality is more than making a good product
+        </h2>
+
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-neutral-600">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eleifend turpis
+          lacus ornare quam non. Elementum tellus.
+        </p>
+
+        {/* 4-Column Pillars */}
+        <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {PILLARS.map((pillar) => (
+            <div key={pillar.id} className="flex flex-col items-center">
+              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#2e8f65] shadow-sm">
+                {pillar.icon}
+              </div>
+
+              <h3 className="mt-5 text-lg font-bold text-neutral-900">
+                {pillar.title}
+              </h3>
+
+              <p className="mt-2.5 max-w-[240px] text-sm leading-relaxed text-neutral-600">
+                {pillar.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Text Link */}
+        <div className="mt-12">
+          <a
+            href="#products"
+            className="inline-flex items-center gap-2 text-sm font-bold text-neutral-900 transition hover:text-[#2e8f65]"
+          >
+            <span>View Our Products</span>
+            <ArrowRight className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+4. Four-Card Feature Row with Cutout Corner Action (aivc unkown section.png)
+Responsive 4-column card row on a soft cream background with yellow circular icon badges, subtle divider lines (including a darker active accent on the first card), and a bottom-right circular arrow button.
+
+TypeScript
+import React from 'react';
+import {
+  ArrowUpRight,
+  ChevronUp,
+  Hand,
+  ShieldCheck,
+  Sprout,
+  Tractor,
+} from 'lucide-react';
+
+interface FeatureCardItem {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  active?: boolean;
+  icon: React.ReactNode;
+}
+
+const FEATURES: FeatureCardItem[] = [
+  {
+    id: 'professional-farmers',
+    title: 'Professional Farmers',
+    description:
+      'Nullam porta enim vel tellus commodo, eget laoreet odio ultrices.',
+    href: '#farmers',
+    active: true,
+    icon: <Tractor className="h-7 w-7 stroke-[1.5] text-neutral-700" />,
+  },
+  {
+    id: 'fresh-vegetables',
+    title: 'Fresh Vegetables',
+    description:
+      'Nullam porta enim vel tellus commodo, eget laoreet odio ultrices.',
+    href: '#vegetables',
+    icon: <Hand className="h-7 w-7 stroke-[1.5] text-neutral-700" />,
+  },
+  {
+    id: 'agriculture-products',
+    title: 'Agriculture Products',
+    description:
+      'Nullam porta enim vel tellus commodo, eget laoreet odio ultrices.',
+    href: '#products',
+    icon: <Sprout className="h-7 w-7 stroke-[1.5] text-neutral-700" />,
+  },
+  {
+    id: 'guaranteed',
+    title: '100% Guaranteed',
+    description:
+      'Nullam porta enim vel tellus commodo, eget laoreet odio ultrices.',
+    href: '#guarantee',
+    icon: <ShieldCheck className="h-7 w-7 stroke-[1.5] text-neutral-700" />,
+  },
+];
+
+export const FeatureCardsRowSection: React.FC = () => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <section className="relative w-full bg-[#f8f9f3] py-14 lg:py-20">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((card) => (
+            <article
+              key={card.id}
+              className="group relative flex flex-col rounded-3xl bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+            >
+              {/* Icon + Title */}
+              <div className="flex items-center gap-4">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#efe766]">
+                  {card.icon}
+                </div>
+                <h3 className="text-xl font-bold leading-snug text-neutral-800">
+                  {card.title}
+                </h3>
+              </div>
+
+              {/* Divider */}
+              <div className="relative my-6 h-px w-full bg-gray-200">
+                {card.active && (
+                  <span className="absolute left-0 top-0 h-0.5 w-2/5 bg-neutral-400" />
+                )}
+              </div>
+
+              {/* Description */}
+              <p className="mb-10 text-sm leading-relaxed text-neutral-600">
+                {card.description}
+              </p>
+
+              {/* Bottom-right Circular Action */}
+              <a
+                href={card.href}
+                aria-label={`Learn more about ${card.title}`}
+                className={`absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full transition ${
+                  card.active
+                    ? 'bg-[#c0d1b8] text-[#2b5a2d] hover:bg-[#afc4a5]'
+                    : 'border border-gray-200 bg-white text-neutral-700 hover:border-neutral-400 hover:text-neutral-900'
+                }`}
+              >
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Scroll-to-Top Floating Button */}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#9db493] bg-[#dbe6d5]/90 text-[#2b5a2d] shadow-md backdrop-blur-sm transition hover:bg-[#cddcc5]"
+      >
+        <ChevronUp className="h-5 w-5" />
+      </button>
+    </section>
+  );
+};
+   
+aivc team.png
++ 3
+Drop your next set of images whenever you're ready!
+
+Here are the React + TypeScript + Tailwind CSS components (using Lucide icons) for these five sections, omitting the floating Webflow promo badges.
+
+1. Perks & Trust Strip (aivc unkwon section 2.png)
+Horizontal 4-item trust bar (Member Discount, Money Return, Free Shipping, Online Support) with circular yellow icon badges on a soft cream surface.
+
+TypeScript
+import React from 'react';
+import { BadgePercent, Headphones, PackageCheck, Truck } from 'lucide-react';
+
+interface TrustPerk {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: React.ReactNode;
+}
+
+const PERKS: TrustPerk[] = [
+  {
+    id: 'discount',
+    title: 'Member Discount',
+    subtitle: 'Back guarantee under 7 days',
+    icon: <BadgePercent className="h-7 w-7 stroke-[1.5] text-neutral-700" />,
+  },
+  {
+    id: 'return',
+    title: 'Money Return',
+    subtitle: 'Support online 24 hours a day',
+    icon: <PackageCheck className="h-7 w-7 stroke-[1.5] text-neutral-700" />,
+  },
+  {
+    id: 'shipping',
+    title: 'Free Shipping',
+    subtitle: 'Free shipping on all order',
+    icon: <Truck className="h-7 w-7 stroke-[1.5] text-neutral-700" />,
+  },
+  {
+    id: 'support',
+    title: 'Online Support',
+    subtitle: 'Online Support 24/7',
+    icon: <Headphones className="h-7 w-7 stroke-[1.5] text-neutral-700" />,
+  },
+];
+
+export const TrustPerksStrip: React.FC = () => {
+  return (
+    <section className="w-full bg-[#f8f9f3] py-10">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {PERKS.map((perk) => (
+            <div key={perk.id} className="flex items-center gap-4">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#efe766]">
+                {perk.icon}
+              </div>
+              <div>
+                <h3 className="text-lg font-bold leading-snug text-neutral-800">
+                  {perk.title}
+                </h3>
+                <p className="mt-0.5 text-sm leading-snug text-neutral-600">
+                  {perk.subtitle}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+2. Follow Us on Instagram Strip (aivc unkwon section.png)
+Header row with serif title, description, and lime Follow Us pill button on the right, followed by a 4-column edge-to-edge produce photo strip with a raised left-most tile.
+
+TypeScript
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
+
+interface InstagramPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  href?: string;
+}
+
+interface InstagramStripProps {
+  photos?: InstagramPhoto[];
+  followUrl?: string;
+}
+
+const DEFAULT_PHOTOS: InstagramPhoto[] = [
+  {
+    id: 'kohlrabi',
+    src: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80',
+    alt: 'Fresh green vegetables growing in soil',
+  },
+  {
+    id: 'carrots',
+    src: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=800&q=80',
+    alt: 'Harvested orange carrots with leafy tops',
+  },
+  {
+    id: 'radishes',
+    src: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+    alt: 'Fresh red radishes with green leaves',
+  },
+  {
+    id: 'potatoes',
+    src: 'https://images.unsplash.com/photo-1518977676601-b53f82ber7b2?auto=format&fit=crop&w=800&q=80',
+    alt: 'Newly dug organic potatoes on dark soil',
+  },
+];
+
+export const InstagramFollowSection: React.FC<InstagramStripProps> = ({
+  photos = DEFAULT_PHOTOS,
+  followUrl = '#instagram',
+}) => {
+  return (
+    <section className="w-full bg-white pt-16 lg:pt-24">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 pb-10 sm:flex-row sm:items-center">
+        <div className="max-w-lg">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+            Follow us on Instagram
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quam
+            pellentesque scelerisque interdum viverra justo.
+          </p>
+        </div>
+
+        <a
+          href={followUrl}
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#c5df36] px-7 py-3.5 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29]"
+        >
+          <span>Follow Us</span>
+          <ArrowRight className="h-4 w-4" />
+        </a>
+      </div>
+
+      {/* 4-Column Photo Strip */}
+      <div className="grid w-full grid-cols-2 lg:grid-cols-4">
+        {photos.map((photo, index) => (
+          <a
+            key={photo.id}
+            href={photo.href ?? followUrl}
+            className={`group relative block overflow-hidden ${
+              index === 0 ? 'z-10 shadow-2xl lg:-mt-2 lg:scale-[1.02]' : ''
+            }`}
+          >
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              className="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+};
+3. Split Feature Block — Organic Fruits (aivc unkwon.png)
+Full-bleed 50/50 split layout with a green vertical accent bar and text block on a light surface on the left, paired with a full-bleed citrus photo on the right.
+
+TypeScript
+import React from 'react';
+
+interface SplitFeatureProps {
+  title?: string;
+  description?: string;
+  imageUrl?: string;
+  imageAlt?: string;
+}
+
+export const OrganicFruitsSplitSection: React.FC<SplitFeatureProps> = ({
+  title = 'Organic Fruits',
+  description = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quam pellentesque scelerisque.',
+  imageUrl = 'https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=1400&q=80',
+  imageAlt = 'Fresh ripe oranges with water droplets on a green tree',
+}) => {
+  return (
+    <section className="w-full bg-white">
+      <div className="grid grid-cols-1 lg:grid-cols-2">
+        {/* Left Text Column */}
+        <div className="flex items-center bg-[#f9faf8] px-8 py-16 sm:px-14 lg:px-20 lg:py-24">
+          <div className="flex max-w-md items-start gap-5">
+            <span className="mt-1.5 h-20 w-0.5 shrink-0 bg-[#2e8f65]" />
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+                {title}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                {description}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Full-Bleed Image */}
+        <div className="h-72 w-full overflow-hidden sm:h-96 lg:h-auto lg:min-h-[380px]">
+          <img
+            src={imageUrl}
+            alt={imageAlt}
+            className="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
+  );
+};
+4. What We Do — Services Grid (aivc what we do 2.png)
+Continuation of the Fresh Market hero/sage-green section with the centered overlapping down-arrow badge, What We Do header with OUR SERVICES pill button, and a 3-column card grid (Salted Products, Food Delivery, Cheese Making) with rounded top corners and bottom imagery.
+
+TypeScript
+import React from 'react';
+import { ArrowDown } from 'lucide-react';
+
+interface ServiceCard {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  imageAlt: string;
+}
+
+const SERVICES: ServiceCard[] = [
+  {
+    id: 'salted-products',
+    title: 'Salted Products',
+    description:
+      'Organic farming services play a crucial role in assisting farmers in their transition to and maintenance of organic practices.',
+    imageUrl:
+      'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80',
+    imageAlt: 'Fresh herbs, spices, and vegetables arranged on a wooden table',
+  },
+  {
+    id: 'food-delivery',
+    title: 'Food Delivery',
+    description:
+      'Organic farming services play a crucial role in assisting farmers in their transition to and maintenance of organic practices.',
+    imageUrl:
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80',
+    imageAlt: 'Basket of fresh peppers, tomatoes, cucumbers, and eggs',
+  },
+  {
+    id: 'cheese-making',
+    title: 'Cheese Making',
+    description:
+      'Organic farming services play a crucial role in assisting farmers in their transition to and maintenance of organic practices.',
+    imageUrl:
+      'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=900&q=80',
+    imageAlt: 'Assorted artisanal cheeses and dairy on a light surface',
+  },
+];
+
+export const WhatWeDoServicesSection: React.FC = () => {
+  return (
+    <section className="relative w-full bg-[#e6eedf] pb-16 pt-14 lg:pb-24 lg:pt-16">
+      {/* Overlapping Centered Scroll Arrow */}
+      <div className="absolute -top-9 left-1/2 z-20 -translate-x-1/2">
+        <a
+          href="#what-we-do"
+          aria-label="Scroll to What We Do"
+          className="flex h-18 w-18 items-center justify-center rounded-full bg-[#e6eedf] shadow-sm"
+        >
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#2f5d2f] text-white transition hover:bg-[#244824]">
+            <ArrowDown className="h-5 w-5" />
+          </span>
+        </a>
+      </div>
+
+      <div id="what-we-do" className="mx-auto max-w-7xl px-6 pt-4">
+        {/* Header Row */}
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <h2 className="text-3xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
+            What We Do
+          </h2>
+
+          <a
+            href="#services"
+            className="inline-flex items-center justify-center rounded-full bg-[#2f5d2f] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#244824]"
+          >
+            Our Services
+          </a>
+        </div>
+
+        {/* 3-Column Service Cards */}
+        <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3">
+          {SERVICES.map((service) => (
+            <article
+              key={service.id}
+              className="flex flex-col justify-between overflow-hidden rounded-3xl bg-white pt-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+            >
+              <div className="px-7">
+                <h3 className="text-xl font-bold text-neutral-900">
+                  {service.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+                  {service.description}
+                </p>
+              </div>
+
+              <div className="mt-7 px-5 pb-0">
+                <img
+                  src={service.imageUrl}
+                  alt={service.imageAlt}
+                  className="h-52 w-full rounded-t-2xl object-cover"
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+   
+aivc unkwon section 2.png
++ 3
+Drop your next set of images whenever you're ready!
+
+Here are the React + TypeScript + Tailwind CSS components (using Lucide icons) for these images.
+
+1. Why Farm Split Section (aivc why section.png)
+Two-column split layout with a green 2x2 stats block on the left (36+, 20+, 2,850+, 25) and the WHY FARM editorial block with a lime pill CTA on the right.   
+aivc why section.png
+
+TypeScript
+import React from 'react';
+import {
+  ArrowRight,
+  Award,
+  Salad,
+  ShieldCheck,
+  Sprout,
+  Users,
+} from 'lucide-react';
+
+interface WhyStatItem {
+  id: string;
+  value: string;
+  label: string;
+  icon: React.ReactNode;
+}
+
+const STATS: WhyStatItem[] = [
+  {
+    id: 'products',
+    value: '36+',
+    label: 'Products',
+    icon: <Salad className="h-6 w-6 text-white" />,
+  },
+  {
+    id: 'experience',
+    value: '20+',
+    label: 'Years of Experience',
+    icon: <Award className="h-6 w-6 text-white" />,
+  },
+  {
+    id: 'clients',
+    value: '2,850+',
+    label: 'Satisfied Clients',
+    icon: <ShieldCheck className="h-6 w-6 text-white" />,
+  },
+  {
+    id: 'team',
+    value: '25',
+    label: 'Local Team Members',
+    icon: <Users className="h-6 w-6 text-white" />,
+  },
+];
+
+export const WhyFarmSection: React.FC = () => {
+  return (
+    <section className="w-full bg-white">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Green Stats Grid */}
+        <div className="flex items-center justify-center bg-[#329368] px-6 py-16 lg:col-span-6 lg:py-24">
+          <div className="grid w-full max-w-md grid-cols-2 gap-x-10 gap-y-12">
+            {STATS.map((stat) => (
+              <div key={stat.id} className="flex flex-col items-start">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#247350]">
+                  {stat.icon}
+                </div>
+                <div className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+                  {stat.value}
+                </div>
+                <p className="mt-1.5 text-xs font-semibold uppercase tracking-wider text-white/90">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Editorial Block */}
+        <div className="flex items-center bg-[#f9faf8] px-6 py-16 sm:px-12 lg:col-span-6 lg:px-16 lg:py-24">
+          <div className="max-w-lg">
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-neutral-600">
+              <Sprout className="h-4 w-4 text-[#2e8f65]" />
+              <span>Why Farm</span>
+            </div>
+
+            <h2 className="font-serif text-4xl font-bold leading-tight text-neutral-900 sm:text-5xl">
+              A farm that is unlike any other
+            </h2>
+
+            <p className="mt-5 text-base leading-relaxed text-neutral-600">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eleifend
+              turpis lacus ornare quam non. Elementum tellus elit adipiscing
+              iaculis urna, neque. Metus ultrices diam sed in. At lacus, nibh
+              aliquam vel. Vel quis est turpis auctor cras lacus et, mi a.
+            </p>
+
+            <div className="mt-8">
+              <a
+                href="#why-farm"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#c5df36] px-8 py-4 text-sm font-semibold text-neutral-900 transition hover:bg-[#b5cf29]"
+              >
+                <span>Learn More</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+2. CTA Background Asset Component (cta image.jpg)
+Standalone full-width / panoramic image container with optional overlay content slot for reuse behind CTA banners.   
+cta image.jpg
+
+TypeScript
+import React from 'react';
+
+interface CtaImageMediaProps {
+  src?: string;
+  alt?: string;
+  className?: string;
+  children?: React.ReactNode;
+}
+
+export const CtaImageMedia: React.FC<CtaImageMediaProps> = ({
+  src = 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=80',
+  alt = 'Sunlit green farm field under a bright sky',
+  className = 'h-64 w-full sm:h-80 lg:h-96',
+  children,
+}) => {
+  return (
+    <div className={`relative overflow-hidden bg-neutral-900 ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        className="h-full w-full object-cover object-center"
+      />
+      {children && (
+        <>
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="relative z-10 flex h-full w-full items-center">
+            {children}
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+3. Hero Background Asset Component (hero image.jpg)
+Full-bleed hillside vineyard and farm landscape media container with an optional dark gradient scrim and content slot.   
+hero image.jpg
+
+TypeScript
+import React from 'react';
+
+interface HeroImageMediaProps {
+  src?: string;
+  alt?: string;
+  className?: string;
+  children?: React.ReactNode;
+}
+
+export const HeroImageMedia: React.FC<HeroImageMediaProps> = ({
+  src = 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1800&q=80',
+  alt = 'Rolling hillside farm and vineyard rows at dusk',
+  className = 'min-h-[540px] w-full',
+  children,
+}) => {
+  return (
+    <div className={`relative overflow-hidden bg-neutral-900 ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        className="h-full w-full object-cover object-center"
+      />
+      {children && (
+        <>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
+          <div className="relative z-10 h-full w-full">{children}</div>
+        </>
+      )}
+    </div>
+  );
+};

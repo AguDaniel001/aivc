@@ -1,0 +1,218 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/lato-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/lato-latin-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/lora-latin-variable.woff2') format('woff2');
+}
+
+/* Retained as an optional display face (`font-display` utility). */
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/dm-serif-display-latin-400.woff2') format('woff2');
+}
+
+/*
+ * Design tokens (Tailwind v4), sampled from the reference screenshots in
+ * `image reference/` and the code snippets in `code refrence.txt`.
+ * Everything below is available as a utility:
+ *   bg-brand, text-ink, bg-cream, bg-sage, text-accent ...
+ *   font-serif, text-display, text-h2, text-lead ...
+ * Change a value here once and the whole site follows.
+ */
+@theme {
+  --font-sans: 'Lato', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-display: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+
+  /* Greens */
+  --color-brand: #2e8f65;
+  --color-brand-dark: #247350;
+  --color-forest: #2b5a2d;
+  --color-leaf: #759e50;
+
+  /* Accent (pill buttons, highlights) */
+  --color-accent: #c5df36;
+  --color-accent-dark: #b5cf29;
+
+  /* Text */
+  --color-ink: #171a17;
+  --color-muted: #5b615b;
+
+  /* Surfaces */
+  --color-cream: #f8f9f3;
+  --color-sage: #e6eedf;
+  --color-mist: #f9faf8;
+
+  /* Type scale */
+  --text-display: clamp(2.25rem, 5vw, 3.75rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+
+  --text-h2: clamp(1.875rem, 3.4vw, 2.75rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h2--font-weight: 600;
+
+  --text-lead: clamp(1rem, 1.4vw, 1.125rem);
+  --text-lead--line-height: 1.65;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply overflow-x-clip bg-white font-sans text-ink antialiased;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Smooth scrolling (Lenis, see src/hooks/useLenis.ts)
+ * ------------------------------------------------------------------------ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+ * Button hover: green fill slides in from the left and retracts on unhover;
+ * text turns white and any trailing arrow nudges right.
+ * ------------------------------------------------------------------------ */
+
+.btn-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+.btn-fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-brand-dark);
+  transform: translateX(-101%);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-fill:hover::before,
+.btn-fill:focus-visible::before {
+  transform: translateX(0);
+}
+
+.btn-fill:hover,
+.btn-fill:focus-visible {
+  color: #fff;
+  border-color: var(--color-brand-dark);
+}
+
+.btn-fill .btn-arrow,
+.arrow-link .btn-arrow {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-fill:hover .btn-arrow,
+.btn-fill:focus-visible .btn-arrow,
+.arrow-link:hover .btn-arrow,
+.arrow-link:focus-visible .btn-arrow {
+  transform: translateX(0.3rem);
+}
+
+/* --------------------------------------------------------------------------
+ * Motion
+ * Content is only hidden when JavaScript is available (html.js), so the
+ * page still reads normally if scripts fail.
+ * ------------------------------------------------------------------------ */
+
+html.js [data-reveal] {
+  opacity: 0;
+}
+
+html.js [data-reveal].is-revealed {
+  animation: reveal-up 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms)
+    both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .btn-fill,
+  .btn-fill::before,
+  .btn-fill .btn-arrow,
+  .arrow-link .btn-arrow {
+    transition-duration: 0.01ms !important;
+  }
+}
