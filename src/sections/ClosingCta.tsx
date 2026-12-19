@@ -9,8 +9,10 @@ export function ClosingCta() {
     >
       {/* Background image + overlay */}
       <img
-        src="/images/cta.jpg"
+        src="/images/cta.webp"
         alt="Sunlit green field"
+        width={1440}
+        height={468}
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
@@ -44,7 +46,7 @@ export function ClosingCta() {
             href={PHONE_URL}
             className="btn-fill inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-white/80 px-6 py-4 text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
           >
-            Call {PHONE_DISPLAY}
+            {`Call ${PHONE_DISPLAY}`}
           </a>
         </div>
       </div>

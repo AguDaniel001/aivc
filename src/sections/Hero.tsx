@@ -7,12 +7,21 @@ export function Hero() {
       className="relative isolate flex min-h-svh flex-col overflow-hidden bg-neutral-900 text-white"
     >
       {/* Background photo + scrim */}
-      <img
-        src="/images/hero-palm-oil.jpg"
-        alt="Aerial view of a palm oil plantation and processing mill at sunrise"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-        fetchPriority="high"
-      />
+      <picture>
+        <source
+          type="image/avif"
+          srcSet="/images/hero-palm-oil-800.avif 800w, /images/hero-palm-oil-1200.avif 1200w, /images/hero-palm-oil-1600.avif 1600w"
+          sizes="100vw"
+        />
+        <img
+          src="/images/hero-palm-oil.jpg"
+          alt="Aerial view of a palm oil plantation and processing mill at sunrise"
+          width={1600}
+          height={900}
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          fetchPriority="high"
+        />
+      </picture>
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-b from-black/65 via-black/70 to-black/70"

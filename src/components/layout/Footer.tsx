@@ -84,8 +84,7 @@ export function Footer() {
             </p>
 
             <p className="mt-4 text-sm text-muted">
-              Copyright &copy; {CURRENT_YEAR} AIVC Global (Food
-              &amp; Exports).
+              {`Copyright \u00a9 ${CURRENT_YEAR} AIVC Global (Food & Exports).`}
             </p>
           </div>
 
@@ -166,10 +165,12 @@ export function Footer() {
       </div>
 
       {/* Bottom landscape strip */}
-      <div className="mt-4 h-24 w-full overflow-hidden sm:h-auto sm:aspect-[2984/272]">
+      <div className="mt-4 h-24 w-full overflow-hidden sm:h-auto sm:aspect-[1600/146]">
         <img
-          src="/images/footer-image.jpg"
+          src="/images/footer-image.webp"
           alt="Panoramic view of a sunlit green farm field with rows of crops and a treeline"
+          width={1600}
+          height={146}
           loading="lazy"
           className="h-full w-full object-cover object-top"
         />

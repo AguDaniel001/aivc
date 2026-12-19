@@ -18,8 +18,12 @@ interface Product {
   icon: LucideIcon
   image: string
   imageAlt: string
+  imageWidth: number
+  imageHeight: number
   imageSecondary?: string
   imageSecondaryAlt?: string
+  imageSecondaryWidth?: number
+  imageSecondaryHeight?: number
 }
 
 const PRODUCTS: Product[] = [
@@ -31,8 +35,10 @@ const PRODUCTS: Product[] = [
     standards:
       'Low moisture & ash content; screened, impurity-free, bulk or jumbo-bagged.',
     icon: Flame,
-    image: '/products/palm-kernel-shell.jpg',
+    image: '/products/palm-kernel-shell.webp',
     imageAlt: 'Pile of palm kernel shells ready for export',
+    imageWidth: 481,
+    imageHeight: 361,
   },
   {
     id: 'non-gmo-soybeans',
@@ -42,8 +48,10 @@ const PRODUCTS: Product[] = [
     standards:
       'Machine-cleaned, high protein & oil yield, low foreign matter (<1-2%).',
     icon: Sprout,
-    image: '/products/soybeans.jpg',
+    image: '/products/soybeans.webp',
     imageAlt: 'Close-up of clean golden non-GMO soybeans',
+    imageWidth: 480,
+    imageHeight: 360,
   },
   {
     id: 'raw-cashew-nuts',
@@ -53,8 +61,10 @@ const PRODUCTS: Product[] = [
     standards:
       'High Kernel Outturn Ratio (KOR), sun-dried to safe export moisture levels.',
     icon: Nut,
-    image: '/products/raw-cashew-nuts.jpg',
+    image: '/products/raw-cashew-nuts.webp',
     imageAlt: 'Raw cashew nuts in their shells',
+    imageWidth: 720,
+    imageHeight: 540,
   },
   {
     id: 'dried-hibiscus',
@@ -64,8 +74,10 @@ const PRODUCTS: Product[] = [
     standards:
       'Fumigated, mold-free, low moisture, packed in breathable export bales.',
     icon: Flower2,
-    image: '/products/dried-hibiscus-flower-petals.jpg',
+    image: '/products/dried-hibiscus-flower-petals.webp',
     imageAlt: 'Dried deep-crimson hibiscus flower petals',
+    imageWidth: 467,
+    imageHeight: 350,
   },
   {
     id: 'dry-split-ginger',
@@ -75,8 +87,10 @@ const PRODUCTS: Product[] = [
     standards:
       'Hygienically sliced and sun-dried; zero aflatoxin and strict moisture control.',
     icon: Leaf,
-    image: '/products/dry-split-ginger.jpg',
+    image: '/products/dry-split-ginger.webp',
     imageAlt: 'Sun-dried split ginger pieces',
+    imageWidth: 500,
+    imageHeight: 375,
   },
   {
     id: 'sesame-palm-oil',
@@ -86,10 +100,14 @@ const PRODUCTS: Product[] = [
     standards:
       '99%+ purity sorting on sesame; low Free Fatty Acid (FFA) grades for palm oil.',
     icon: Droplets,
-    image: '/products/sesame-seeds-natural.jpg',
+    image: '/products/sesame-seeds-natural.webp',
     imageAlt: 'Natural sesame seeds tightly packed in a close-up texture',
-    imageSecondary: '/products/palm-oil.jpg',
+    imageWidth: 233,
+    imageHeight: 350,
+    imageSecondary: '/products/palm-oil.webp',
     imageSecondaryAlt: 'Palm oil packed in jerrycans at a processing facility',
+    imageSecondaryWidth: 450,
+    imageSecondaryHeight: 675,
   },
 ]
 
@@ -139,6 +157,8 @@ export function Products() {
                   <img
                     src={product.image}
                     alt={product.imageAlt}
+                    width={product.imageWidth}
+                    height={product.imageHeight}
                     loading="lazy"
                     className="h-full min-w-0 flex-1 object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -146,6 +166,8 @@ export function Products() {
                     <img
                       src={product.imageSecondary}
                       alt={product.imageSecondaryAlt ?? ''}
+                      width={product.imageSecondaryWidth}
+                      height={product.imageSecondaryHeight}
                       loading="lazy"
                       className="h-full min-w-0 flex-1 border-l border-white object-cover transition-transform duration-500 group-hover:scale-105"
                     />

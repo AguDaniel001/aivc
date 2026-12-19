@@ -55,8 +55,10 @@ export function Story() {
         >
           <div className="w-[48%] overflow-hidden shadow-lg">
             <img
-              src="/images/harvesting-sorghum.jpg"
+              src="/images/harvesting-sorghum.webp"
               alt="Nigerian farmers harvesting sorghum in a golden field"
+              width={576}
+              height={768}
               loading="lazy"
               className="aspect-[3/4] w-full object-cover object-[35%_50%]"
             />
@@ -64,8 +66,10 @@ export function Story() {
 
           <div className="-ml-[16%] w-[68%] overflow-hidden shadow-2xl">
             <img
-              src="/images/facility-tour.jpg"
+              src="/images/facility-tour.webp"
               alt="AIVC representatives reviewing facility operations beside export-ready bulk bags"
+              width={576}
+              height={768}
               loading="lazy"
               className="aspect-[3/4] w-full object-cover object-[40%_50%]"
             />

@@ -15,11 +15,11 @@ export function Logo({ variant = 'dark', className = '', onClick }: LogoProps) {
       <img
         src={
           variant === 'light'
-            ? '/aivc-logo-light.png'
-            : '/aivc-logo-dark.png'
+            ? '/aivc-logo-light.webp'
+            : '/aivc-logo-dark.webp'
         }
         alt="AIVC Global Food & Exports"
-        width={340}
+        width={variant === 'light' ? 339 : 340}
         height={118}
         className="h-10 w-auto sm:h-11"
       />
