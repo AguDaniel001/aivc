@@ -7,6 +7,7 @@ interface Step {
   description: string
   imageUrl: string
   imageAlt: string
+  imagePosition?: string
 }
 
 const STEPS: Step[] = [
@@ -23,24 +24,25 @@ const STEPS: Step[] = [
     title: 'Sample & Quote Approval',
     description:
       'Receive a transparent FOB/CIF price quote alongside physical product samples for lab verification.',
-    imageUrl: '/products/raw-cashew-nuts.jpg',
-    imageAlt: 'Raw cashew nut samples prepared for buyer verification',
+    imageUrl: '/images/lab-sample-testing.jpg',
+    imageAlt: 'Scientist examining plant samples under a microscope in a laboratory',
+    imagePosition: 'object-right',
   },
   {
     id: '03',
     title: 'Processing & Inspection',
     description:
       'We clean, package, and verify your cargo with full export documentation (Certificate of Origin, Phytosanitary, and SGS report).',
-    imageUrl: '/images/agro-processing-line.jpg',
-    imageAlt: 'Workers cleaning and inspecting fresh produce on an agro-processing line',
+    imageUrl: '/images/produce-sorting.jpg',
+    imageAlt: 'Workers sorting and inspecting freshly harvested produce at a packing facility',
   },
   {
     id: '04',
     title: 'Timely Dispatch',
     description:
       'Your shipment is loaded and tracked until safe arrival at your port or factory gate.',
-    imageUrl: '/images/packhouse-conveyor.jpg',
-    imageAlt: 'Crated produce moving along a packhouse conveyor for dispatch',
+    imageUrl: '/images/loading-export-container.jpg',
+    imageAlt: 'Workers loading export produce into a shipping container at port',
   },
 ]
 
@@ -80,7 +82,9 @@ export function Process() {
               src={current.imageUrl}
               alt={current.imageAlt}
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full"
+              className={`aspect-[4/3] w-full object-cover lg:aspect-auto lg:h-full ${
+                current.imagePosition ?? 'object-center'
+              }`}
             />
           </div>
 

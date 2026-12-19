@@ -18,7 +18,7 @@ export function Logo({ variant = 'dark', className = '', onClick }: LogoProps) {
             ? '/aivc-logo-light.png'
             : '/aivc-logo-dark.png'
         }
-        alt="AIVC Global — Food & Exports"
+        alt="AIVC Global Food & Exports"
         width={340}
         height={118}
         className="h-10 w-auto sm:h-11"

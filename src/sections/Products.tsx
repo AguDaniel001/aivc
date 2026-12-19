@@ -40,7 +40,7 @@ const PRODUCTS: Product[] = [
     application:
       'Protein-rich oilseeds ideal for edible oil crushing, animal feed mills, and plant-based food processing.',
     standards:
-      'Machine-cleaned, high protein & oil yield, low foreign matter (<1–2%).',
+      'Machine-cleaned, high protein & oil yield, low foreign matter (<1-2%).',
     icon: Sprout,
     image: '/products/soybeans.jpg',
     imageAlt: 'Close-up of clean golden non-GMO soybeans',

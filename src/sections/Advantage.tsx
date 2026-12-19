@@ -28,7 +28,7 @@ const ADVANTAGES: AdvantageItem[] = [
     id: 'pre-shipment-quality-control',
     title: 'Strict Pre-Shipment Quality Control',
     description:
-      'Every batch undergoes thorough cleaning, sorting, and moisture testing — with independent third-party inspection (SGS / Bureau Veritas) available prior to container stuffing.',
+      'Every batch undergoes thorough cleaning, sorting, and moisture testing, with independent third-party inspection (SGS / Bureau Veritas) available prior to container stuffing.',
     icon: ShieldCheck,
   },
   {
@@ -67,7 +67,7 @@ export function Advantage() {
 
           <p className="mx-auto mt-5 max-w-xl leading-relaxed text-muted">
             Practical safeguards for your specification, timeline, and payment
-            security — from farm gate to destination port.
+            security, from farm gate to destination port.
           </p>
         </div>
 

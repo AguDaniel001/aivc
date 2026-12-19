@@ -2,12 +2,14 @@
 
 A fast, mobile-first static landing page for **AIVC Global (Food & Exports)**, the agro-trade division of AIVC Global LLC. We source, clean and export export-grade agro-commodities and solid biomass fuels from Nigeria to global factories and distributors. The page's one job is to turn international buyers into Request-for-Quote (RFQ) conversations.
 
+> **STRICT RULE: NO EM DASHES.** The em dash character (Unicode U+2014) is banned from all website copy, code, metadata, alt text, and documentation. Replace it with a comma, colon, semicolon, period, or rewrite the sentence. Do not paste em dashes in from the PDF or other sources.
+
 Built from:
 
-- `Website Copy Strategy - AIVC Global (Food & Exports).pdf` — source of truth for **copy and facts**.
-- `image reference/` — source of truth for **layout and visual pattern** (the FARM template screenshots).
-- `code refrence.txt` — React + Tailwind reference snippets for those screenshots.
-- `plotpilot/` — legacy reference project. Only its **tooling** (Vite, React 19, TypeScript, Tailwind v4, Lenis, Lucide, oxlint) and project conventions carry over. None of its copy, content, palette or visuals do.
+- `Website Copy Strategy - AIVC Global (Food & Exports).pdf` - source of truth for **copy and facts**.
+- `image reference/` - source of truth for **layout and visual pattern** (the FARM template screenshots).
+- `code refrence.txt` - React + Tailwind reference snippets for those screenshots.
+- `plotpilot/` - legacy reference project. Only its **tooling** (Vite, React 19, TypeScript, Tailwind v4, Lenis, Lucide, oxlint) and project conventions carry over. None of its copy, content, palette or visuals do.
 
 ## Principles
 
@@ -20,7 +22,7 @@ Built from:
 
 | # | Section (anchor) | Copy source | Content | Layout reference | Assets | Status |
 |---|------------------|-------------|---------|------------------|--------|--------|
-| 1 | Navbar + mobile menu | — | Light logo over the hero, links Home · About · Products · Why AIVC · Process · Contact, lime **Request a Quote** pill, round emerald menu button on mobile with dropdown menu | `aivc hero section.png`, `aivc mobile hero.png`, `aivc contact - footer.png` | `aivc-logo-light.png`, `aivc-logo-dark.png` | Done |
+| 1 | Navbar + mobile menu | - | Light logo over the hero, links Home · About · Products · Why AIVC · Process · Contact, lime **Request a Quote** pill, round emerald menu button on mobile with dropdown menu | `aivc hero section.png`, `aivc mobile hero.png`, `aivc contact - footer.png` | `aivc-logo-light.png`, `aivc-logo-dark.png` | Done |
 | 2 | Hero (`#home`) | PDF Section 1 | "Direct From Nigerian Farms to Global Factories & Distributors." + supporting paragraph + primary **Request a Product Quote** and secondary **Download Product Specs** (temporarily links to `#products`). Centered serif headline, short white rule above, full-bleed photo with dark overlay | `aivc hero section.png` (desktop), `aivc mobile hero.png` | `/images/hero.jpg` | Done |
 | 3 | Our Story & Heritage (`#about`) | PDF Section 2 | "Built on Advisory Precision. Driven by Agricultural Excellence." + supporting paragraphs (2020 consulting start, 2022/2023 agro-export expansion, Enugu HQ and Port Harcourt access) + **Talk to Our Trade Desk** pill. Eyebrow + overlapping two-photo collage (collage left desktop, text first mobile) | `aivc history.png` (desktop, text right); `aivc mobile about.png` (mobile stacked pattern) | `/products/ginger.png`, `/products/cashew-nuts-grade-a.jpg` as placeholders | Done |
 | 4 | Flagship Export Products (`#products`) | PDF Section 3 | Cream section band (`bg-cream`) for subtle demarcation. Eyebrow "Our Products", serif heading, short intro, lime **Request a Product Quote** pill, then 6 white cards: **Palm Kernel Shell (PKS)**, **Non-GMO Soybeans**, **Raw Cashew Nuts (RCN)**, **Dried Hibiscus Flower**, **Dry Split Ginger**, **Sesame Seeds & Palm Oil**. Each card: solid green circular icon with white glyph (same 44px size as before), product name, *Commercial Value & Application*, *Export & Quality Standards*, "Request a Quote" link. 1 column mobile → 2 columns tablet → 3 columns desktop | `aivc our product mobile.png`, `aivc pour product 2 mobile.png` (card pattern) | Lucide icons only (`Flame`, `Sprout`, `Nut`, `Flower2`, `Leaf`, `Droplets`) | Done |
@@ -32,12 +34,12 @@ Built from:
 
 - Use the PDF copy verbatim ("We source, clean, and export export-grade…").
 - Keep export terminology exactly: FOB/CIF, SGS / Bureau Veritas (described as *available* third-party inspection), LC, T/T, D/P, 50kg PP bags, KOR, FFA, MT, Certificate of Origin, Phytosanitary.
-- Phone: display `+234 901 372 6065`, link `tel:+2349013726065`. Address: `26 Ozobu Street, Idaw River, Enugu, Nigeria`. No email, WhatsApp or social handles exist in the copy yet — do not invent them.
+- Phone: display `+234 901 372 6065`, link `tel:+2349013726065`. Address: `26 Ozobu Street, Idaw River, Enugu, Nigeria`. No email, WhatsApp or social handles exist in the copy yet; do not invent them.
 
 **Deliberately skipped for now**
 
-- Template stats (`36+`, `20+`, `2,850+`, `25`, `28+`, `1.5k+`), team portraits, testimonials, trust-perks strip, Instagram strip, Fresh Market hero and "What We Do" services from the reference screenshots — they are FARM template demo content with no source in the AIVC copy.
-- Newsletter signup in the footer reference layout — no email address or provider in the copy. Use the footer columns for navigation and contact instead, or add it once an email service is confirmed.
+- Template stats (`36+`, `20+`, `2,850+`, `25`, `28+`, `1.5k+`), team portraits, testimonials, trust-perks strip, Instagram strip, Fresh Market hero and "What We Do" services from the reference screenshots; they are FARM template demo content with no source in the AIVC copy.
+- Newsletter signup in the footer reference layout: no email address or provider in the copy. Use the footer columns for navigation and contact instead, or add it once an email service is confirmed.
 - Extra product photos on hand that are **not** in the PDF product list: lemongrass, shea nuts, habanero peppers, cassia tora seeds. Kept in `public/products/` but not listed on the page unless AIVC confirms them as products.
 - Separate product pages, blog, CMS, backend forms, analytics.
 
@@ -89,7 +91,7 @@ All tokens live in `src/index.css` under `@theme`. Components use tokens (`bg-br
 
 ## Assets
 
-**Renamed product images** (`public/products/` — original files were renamed in place)
+**Renamed product images** (`public/products/`, original files were renamed in place)
 
 | Old filename | New filename | What it shows |
 |--------------|--------------|---------------|
@@ -139,24 +141,30 @@ All tokens live in `src/index.css` under `@theme`. Components use tokens (`bg-br
 
 | New path | Source | Use |
 |----------|--------|-----|
-| `public/images/hero.jpg` | `image reference/hero image.jpg` | Hero background |
+| `public/images/hero.jpg` | `image reference/hero image.jpg` | Legacy hero image (replaced by `hero-palm-oil.jpg`) |
 | `public/images/cta.jpg` | `image reference/cta image.jpg` | Final CTA background |
 | `public/images/footer-image.jpg` | `image reference/footer image.jpg` | Footer landscape strip |
 | `public/aivc-logo-dark.png` | `public/aivc logo text dark.png` | Logo on light surfaces |
 | `public/aivc-logo-light.png` | `public/aivc logo text light.png` | Logo over the dark hero |
-| `public/images/agro-processing-line.jpg` | `AGRO-PROCESSING.jpg` (added to `public/images/`) | Agro-processing line washing green produce — Process step 03 (Processing & Inspection) |
-| `public/images/produce-sorting.jpg` | `copyright-EAF.jpeg` (added to `public/images/`) | Workers sorting produce on a packing line — Story collage |
-| `public/images/food-processing-facility.jpg` | `images.jpg` (added to `public/images/`) | Staff inside a food-processing facility — Process step 01 (Share Your Specs) |
-| `public/images/facility-tour.jpg` | `IMG_3670-1024x768.jpg` (added to `public/images/`) | Facility tour beside export bulk bags — Story collage |
-| `public/images/packhouse-conveyor.jpg` | `images (1).jpg` (added to `public/images/`) | Packhouse conveyor with crated produce — Process step 04 (Timely Dispatch) |
+| `public/images/hero-palm-oil.jpg` | `hero-palm-oil.jpg` | Aerial palm oil plantation and mill - hero background |
+| `public/images/agro-processing-line.jpg` | `AGRO-PROCESSING.jpg` (added to `public/images/`) | Agro-processing line washing green produce (alternate) |
+| `public/images/produce-sorting.jpg` | `copyright-EAF.jpeg` (added to `public/images/`) | Workers sorting and inspecting produce on a packing line - Process step 03 (Processing & Inspection) |
+| `public/images/food-processing-facility.jpg` | `images.jpg` (added to `public/images/`) | Staff inside a food-processing facility - Process step 01 (Share Your Specs) |
+| `public/images/facility-tour.jpg` | `IMG_3670-1024x768.jpg` (added to `public/images/`) | Facility tour beside export bulk bags - Story collage |
+| `public/images/harvesting-sorghum.jpg` | `harvesting-sorghum2.jpg` | Nigerian farmers harvesting sorghum - Story collage |
+| `public/images/rice-harvest.jpg` | `harest.jpg` | Rice harvest in a field (alternate) |
+| `public/images/lab-sample-testing.jpg` | `labtestin.jpg` | Scientist examining plant samples under a microscope - Process step 02 (Sample & Quote Approval) |
+| `public/images/loading-export-container.jpg` | `workers-load-fresh-produce-into-shipping-containers-for-distribution-in-urban-areas-free-photo.jpg` | Workers loading export produce into a shipping container at port - Process step 04 (Timely Dispatch) |
+| `public/images/export-sacks-container.webp` | `pp-woven-sacks-import-shipping-nigeria.webp` | Forklift loading PP woven export sacks into a container (alternate) |
+| `public/images/packhouse-conveyor.jpg` | `images (1).jpg` (added to `public/images/`) | Packhouse conveyor with crated produce (alternate) |
 | `public/images/footer-layout-reference.png` | `download.png` (added to `public/images/`) | Screenshot reference of the footer layout (not for production) |
 
-**Placeholder photo caveats** — replace with AIVC-owned photography before launch:
+**Placeholder photo caveats**: replace with AIVC-owned photography before launch:
 
 - Most product photos are AI-generated placeholders and contain third-party marks (`agroHubEx`, `HabEx`, "Exotic Harvest") and a breast-cancer-ribbon watermark on the close-up sesame, hibiscus and soybean images.
-- `ginger.png` shows fresh whole ginger, while the PDF product is **Dry Split Ginger** — the product card now uses the new `dry-split-ginger.jpg` photo, and the older files are still used by Story/Process.
-- The newly added product photos (`public/products/palm-kernel-shell.jpg`, `soybeans.jpg`, `raw-cashew-nuts.jpg`, `dried-hibiscus-flower-petals.jpg`, `dry-split-ginger.jpg`, `sesame-seeds-natural.jpg`, `palm-oil-jerrycans.jpg`, etc.) are generic/stock images supplied for the product cards — confirm licensing and replace with AIVC-owned photography before launch. Unused alternates such as `raw-cashew-nuts-stock.webp` and `dry-split-ginger-alt.jpg` carry stock watermarks.
-- The hero and CTA images are generic farm landscape stock from the reference set — confirm they can be used or swap in AIVC's own farm/warehouse/port photos.
+- `ginger.png` shows fresh whole ginger, while the PDF product is **Dry Split Ginger**. The product card now uses the new `dry-split-ginger.jpg` photo, and the older files are still used by Story/Process.
+- The newly added product photos (`public/products/palm-kernel-shell.jpg`, `soybeans.jpg`, `raw-cashew-nuts.jpg`, `dried-hibiscus-flower-petals.jpg`, `dry-split-ginger.jpg`, `sesame-seeds-natural.jpg`, `palm-oil-jerrycans.jpg`, etc.) are generic/stock images supplied for the product cards; confirm licensing and replace with AIVC-owned photography before launch. Unused alternates such as `raw-cashew-nuts-stock.webp` and `dry-split-ginger-alt.jpg` carry stock watermarks.
+- The hero and CTA images are generic farm landscape stock from the reference set; confirm they can be used or swap in AIVC's own farm/warehouse/port photos.
 
 ## Project structure
 

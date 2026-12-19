@@ -9,7 +9,7 @@ export function Hero() {
       {/* Background photo + scrim */}
       <img
         src="/images/hero-palm-oil.jpg"
-        alt="Rolling farmland with green crop rows"
+        alt="Aerial view of a palm oil plantation and processing mill at sunrise"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         fetchPriority="high"
       />
@@ -28,7 +28,7 @@ export function Hero() {
 
         <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
           We source, clean, and export export-grade agro-commodities and solid
-          biomass fuels — delivering consistent quality, certified
+          biomass fuels, delivering consistent quality, certified
           specifications, and reliable shipping from Nigeria to your doorstep.
         </p>
 

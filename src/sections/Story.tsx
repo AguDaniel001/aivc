@@ -25,14 +25,14 @@ export function Story() {
             we began our journey in 2020 as a business consulting firm helping
             enterprises navigate complex commercial operations. In 2022/2023, we
             expanded directly into agricultural sourcing and international
-            exports — bridging the gap between Nigeria&apos;s rich farming belts
+            exports, bridging the gap between Nigeria&apos;s rich farming belts
             and global industrial buyers.
           </p>
 
           <p className="mt-4 leading-relaxed text-muted">
             Headquartered in Enugu, Nigeria, with direct access to eastern and
             southern export ports including Port Harcourt, we don&apos;t just
-            move commodities — we build transparent, long-term supply
+            move commodities. We build transparent, long-term supply
             partnerships.
           </p>
 
@@ -55,8 +55,8 @@ export function Story() {
         >
           <div className="w-[48%] overflow-hidden shadow-lg">
             <img
-              src="/images/produce-sorting.jpg"
-              alt="Workers sorting freshly harvested produce at a packing facility"
+              src="/images/harvesting-sorghum.jpg"
+              alt="Nigerian farmers harvesting sorghum in a golden field"
               loading="lazy"
               className="aspect-[3/4] w-full object-cover object-[35%_50%]"
             />

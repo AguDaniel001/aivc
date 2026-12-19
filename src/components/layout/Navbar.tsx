@@ -39,7 +39,19 @@ export function Navbar() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-40 text-white">
-      <div className="relative mx-auto max-w-5xl px-5 sm:px-6">
+      {/* Dim and blur the page behind the mobile menu */}
+      <button
+        type="button"
+        aria-label="Close main menu"
+        aria-hidden={!open}
+        tabIndex={open ? 0 : -1}
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 z-30 bg-neutral-950/45 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none lg:hidden ${
+          open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+
+      <div className="relative z-40 mx-auto max-w-5xl px-5 sm:px-6">
         <div className="flex items-center justify-between gap-4 border-b border-white/25 py-4 sm:py-5">
           {/* Logo */}
           <Logo variant="light" onClick={() => setActive(navLinks[0].label)} />
@@ -119,7 +131,7 @@ export function Navbar() {
                       href={link.href}
                       onClick={() => select(link)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`flex items-center gap-4 rounded-xl px-4 py-3 text-[15px] transition-colors ${
+                      className={`flex items-center gap-4 rounded-full px-4 py-3 text-[15px] transition-colors ${
                         isActive
                           ? 'bg-brand font-semibold text-white'
                           : 'text-white/90 hover:bg-white/10'
